@@ -1,38 +1,24 @@
-Python Capstone Project – Expense Tracker
+# Expense Tracker – Tejas Rahane
 
-Created By: Tejas Rahane
+A responsive Python Flask + SQLite web application to record income and expenses.
 
-Project Description
+## Features
+- Login page
+- Add income and expenses
+- Transaction history and delete option
+- Total balance and current-month summary
+- SQLite database storage
+- Responsive mobile-friendly design
 
-The Expense Tracker is a Python-based application used to manage daily income and expenses.
+## Run locally
+1. Install Python 3.10 or newer.
+2. Run `pip install -r requirements.txt`
+3. Run `python app.py`
+4. Open `http://127.0.0.1:5000`
 
-Technologies Used
+## Demo login
+- Username: `tejas`
+- Password: `Tejas@123`
 
-- Python
-- SQLite Database
-- Google Colab
-
-Features
-
-1. Add Income
-2. Add Expense
-3. View Transactions
-4. Show Balance
-5. Monthly Report
-6. Store transaction records in SQLite database
-
-How to Run
-
-1. Open the Python notebook in Google Colab.
-2. Run all code cells.
-3. Select options from the menu.
-4. Add income and expense details.
-5. View balance and monthly reports.
-
-Database
-
-SQLite is used to store transaction records.
-
-Developed By
-
-Tejas Rahane
+Change the demo password and set a strong `SECRET_KEY` before deploying publicly.
+For deployment, use a Python-capable host (not GitHub Pages). SQLite data on some free hosting services may be temporary unless persistent storage is configured.
