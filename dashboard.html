@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard | Expense Tracker</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header class="topbar"><div><span class="logo small">ET</span><strong>Expense Tracker</strong></div><div class="user">Hi, {{ session.username }} · <a href="{{ url_for('logout') }}">Logout</a></div></header>
+<main class="container"><section class="welcome"><div><p class="eyebrow">PERSONAL FINANCE</p><h1>Dashboard</h1><p class="muted">Track your income and expenses in one place.</p></div><span class="date-pill">{{ today }}</span></section>
+{% with messages = get_flashed_messages() %}{% if messages %}<div class="alert">{% for m in messages %}{{m}}{% endfor %}</div>{% endif %}{% endwith %}
+<section class="stats">
+<div class="stat"><p>Total Income</p><h2>₹{{ '%.2f'|format(income) }}</h2></div>
+<div class="stat"><p>Total Expenses</p><h2>₹{{ '%.2f'|format(expense) }}</h2></div>
+<div class="stat highlight"><p>Available Balance</p><h2>₹{{ '%.2f'|format(balance) }}</h2></div>
+</section>
+<section class="grid">
+<div class="panel"><h2>Add Transaction</h2><form method="post" action="{{ url_for('add_transaction') }}" class="transaction-form">
+<label>Transaction Type</label><select name="kind" required><option value="Income">Income</option><option value="Expense">Expense</option></select>
+<label>Category</label><input name="category" placeholder="e.g. Salary, Food, Travel" required>
+<label>Amount (₹)</label><input type="number" name="amount" min="0.01" step="0.01" placeholder="Enter amount" required>
+<label>Date</label><input type="date" name="trans_date" value="{{ today }}" required>
+<label>Description (optional)</label><input name="description" placeholder="Short note">
+<button class="primary" type="submit">Save Transaction</button></form></div>
+<div class="panel"><h2>This Month</h2><div class="month-row"><span>Monthly Income</span><strong>₹{{ '%.2f'|format(monthly_income) }}</strong></div>
+<div class="month-row"><span>Monthly Expenses</span><strong>₹{{ '%.2f'|format(monthly_expense) }}</strong></div>
+<div class="month-row balance-row"><span>Monthly Balance</span><strong>₹{{ '%.2f'|format(monthly_income-monthly_expense) }}</strong></div>
+<p class="muted small-text">Summary is calculated from transactions dated in the current month.</p></div></section>
+<section class="panel history"><div class="section-head"><h2>Recent Transactions</h2><span class="count">{{ transactions|length }} records</span></div>
+{% if transactions %}<div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Description</th><th></th></tr></thead><tbody>
+{% for t in transactions %}<tr><td>{{ t.trans_date }}</td><td><span class="tag {{ 'income' if t.kind=='Income' else 'expense' }}">{{ t.kind }}</span></td><td>{{ t.category }}</td><td>₹{{ '%.2f'|format(t.amount) }}</td><td>{{ t.description or '—' }}</td><td><form method="post" action="{{ url_for('delete_transaction', transaction_id=t.id) }}" onsubmit="return confirm('Delete this transaction?')"><button class="delete" type="submit">Delete</button></form></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty"><div class="empty-icon">₹</div><strong>No transactions yet</strong><p>Add your first income or expense using the form above.</p></div>{% endif %}
+</section><footer>© 2026 Tejas Rahane · Python Capstone Project</footer></main></body></html>
